@@ -9,6 +9,13 @@ const pages = [
   { title: "Çerez Politikası", file: "cerez-politikasi.md", sourceTitle: "Çerez Politikası", kicker: "Yasal bilgilendirme", url: "cerez-politikasi.html" },
 ];
 
+const sectionHeadings = [
+  "Toptan satış hakkında sıkça sorulan sorular",
+  "Wholesale frequently asked questions",
+  "Часто задаваемые вопросы об оптовой продаже",
+  "أسئلة شائعة حول البيع بالجملة",
+];
+
 const content = document.getElementById("page-content");
 const currentPath = window.location.pathname.split("/").pop();
 const currentPage =
@@ -107,13 +114,7 @@ function renderBlock(lines, state) {
     return;
   }
 
-  if ([
-    "Çocuk Ayakkabılarında Sağlık, Konfor ve Güven",
-    "Misyonumuz ve Vizyonumuz",
-    "Neden BellaLily Kid Shoes?",
-    "Toplu Satış Hakkında Sıkça Sorulan Sorular",
-    "Sıkça Sorulan Sorular",
-  ].includes(text)) {
+  if (sectionHeadings.includes(text)) {
     const title = document.createElement("h2");
     title.textContent = text;
     content.append(title);
@@ -175,13 +176,7 @@ function renderLines(lines, state) {
       text.startsWith("❓") ||
       text.startsWith("➡️") ||
       /^[🎯🌍👟🎨🚚🦶🔹]/u.test(text) ||
-      [
-        "Çocuk Ayakkabılarında Sağlık, Konfor ve Güven",
-        "Misyonumuz ve Vizyonumuz",
-        "Neden BellaLily Kid Shoes?",
-        "Toplu Satış Hakkında Sıkça Sorulan Sorular",
-        "Sıkça Sorulan Sorular",
-      ].includes(text) ||
+      sectionHeadings.includes(text) ||
       (lines.length > 1 && (text.endsWith("?") || text.endsWith("؟")));
   };
   const ordinary = [];
